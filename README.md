@@ -28,9 +28,6 @@ Passionate about building scalable backend systems, designing high-performance A
 ## 🌱 Currently Learning
 
 * Kubernetes
-* Docker
-* FastAPI
-* RabbitMQ
 * CI/CD Pipelines
 * Distributed Systems
 * Microservices Architecture
