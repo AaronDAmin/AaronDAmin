@@ -2,7 +2,7 @@
 
 ### 🚀 Full Stack Developer | Backend Developer | Computer Science Student
 
-Passionate about building scalable backend systems, designing high-performance APIs, and creating products that solve real-world problems. I enjoy working on backend architecture, DevOps, distributed systems, and AI-powered applications.
+Passionate about building scalable backend systems, designing high-performance APIs, and creating products that solve real-world problems. I enjoy working on backend architecture, DevOps, distributed [...]
 
 ---
 
@@ -77,6 +77,7 @@ Passionate about building scalable backend systems, designing high-performance A
 
 ![NodeJS](https://img.shields.io/badge/Node.js-339933?style=for-the-badge\&logo=nodedotjs\&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge\&logo=typescript\&logoColor=white)
+![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge\&logo=go\&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge\&logo=python\&logoColor=white)
 ![CSharp](https://img.shields.io/badge/C%23-512BD4?style=for-the-badge\&logo=csharp\&logoColor=white)
 ![DotNet](https://img.shields.io/badge/.NET-512BD4?style=for-the-badge\&logo=dotnet\&logoColor=white)
