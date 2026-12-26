@@ -19,13 +19,16 @@ COLS, ROWS, CW, CH = 100, 50, 5, 10
 SPIN, FADE, HOLD, TICK = 72, 7, 34, 0.12  # frames, frames, ticks, seconds
 
 # Portrait crop (centre x, centre y, half size) and silhouette, in pixels of a
-# 460 px wide photo.
-CROP = (232, 222, 62)
+# photo PHOTO_W wide.
+PHOTO_W = 960
+CROP = (488, 505, 440)
 SILHOUETTE = [
-    (196, 212), (197, 200), (203, 186), (216, 175), (233, 170), (250, 176),
-    (261, 188), (265, 203), (264, 224), (259, 243), (253, 256), (262, 263),
-    (285, 278), (312, 296), (320, 330), (140, 330), (150, 300), (180, 280),
-    (207, 264), (208, 255), (201, 240), (198, 226),
+    (455, 74), (545, 85), (625, 125), (690, 185), (722, 238), (755, 265),
+    (764, 305), (745, 310), (760, 390), (752, 480), (752, 545), (738, 590),
+    (720, 690), (686, 765), (690, 860), (758, 925), (850, 960), (960, 1000),
+    (960, 1091), (60, 1091), (60, 980), (190, 925), (278, 905), (303, 850),
+    (305, 765), (258, 660), (228, 570), (230, 460), (216, 340), (235, 245),
+    (290, 165), (365, 105),
 ]
 
 THEMES = {
@@ -81,20 +84,20 @@ def orb(tex, turn):
 
 def portrait(path, invert):
     img = Image.open(path).convert("L")
-    k = img.width / 460
+    k = img.width / PHOTO_W
     cx, cy, half = (v * k for v in CROP)
     box = tuple(int(v) for v in (cx - half, cy - half, cx + half, cy + half))
     mask = Image.new("L", img.size)
     ImageDraw.Draw(mask).polygon([(x * k, y * k) for x, y in SILHOUETTE], fill=255)
-    mask = mask.filter(ImageFilter.MinFilter(7))  # drop the bright sky along the edge
     size = (COLS, ROWS)
     m = np.asarray(mask.crop(box).resize(size, Image.LANCZOS)) > 127
-    solid = Image.composite(img, Image.new("L", img.size, 60), mask)
+    img = img.filter(ImageFilter.MedianFilter(9))  # smooth the hatching
+    solid = Image.composite(img, Image.new("L", img.size, 20), mask)
     face = solid.crop(box).resize((COLS * 5, ROWS * 10), Image.LANCZOS)
-    face = face.filter(ImageFilter.UnsharpMask(24, 90, 0)).resize(size, Image.LANCZOS)
+    face = face.filter(ImageFilter.UnsharpMask(20, 110, 0)).resize(size, Image.LANCZOS)
     g = np.asarray(face).astype(float)
-    lo, hi = np.percentile(g[m & inside], (3, 96))
-    tone = np.clip((g - lo) / (hi - lo), 0, 1) ** 0.75
+    lo, hi = np.percentile(g[m & inside], (4, 97))
+    tone = np.clip((g - lo) / (hi - lo), 0, 1) ** (0.55 if invert else 0.7)
     if invert:
         tone = 1 - tone
     chars = np.where(m, np.array(list(RAMP))[(1 + tone * 8).astype(int)], ".")
